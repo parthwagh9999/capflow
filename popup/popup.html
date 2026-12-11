@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>CapFlow</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22v-8"/><path d="M7 14c-2.5 0-4-1.8-4-4 0-2 1.5-3.6 3.5-3.9A5 5 0 0 1 16.5 6C19 6.3 21 8.3 21 10.8c0 2.3-1.8 3.2-4 3.2z"/></svg></div>
+        <div><h1>CapFlow</h1><span class="sub">Mindful Tab Limit</span></div>
+      </div>
+      <div class="row" style="gap:4px">
+        <span class="pill accent tabular hidden" id="burstBadge">30m burst</span>
+        <span class="pill tabular" id="ratioPill">0 / 10</span>
+      </div>
+    </header>
+
+    <section class="card col">
+      <div class="zen-hero">
+        <div class="row" style="gap:10px;justify-content:flex-start">
+          <svg id="bonsaiSvg" width="44" height="44" viewBox="0 0 64 64" aria-label="Bonsai Companion">
+            <path d="M18 50h28l-4 8H22z" fill="#92400E"/>
+            <path d="M32 50c0-10-4-14-8-18m8 18c0-12 5-16 9-20" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle id="bonsaiLeaf1" cx="22" cy="28" r="11" fill="#10B981"/>
+            <circle id="bonsaiLeaf2" cx="41" cy="26" r="10" fill="#059669"/>
+            <circle id="bonsaiLeaf3" cx="32" cy="18" r="12" fill="#34D399"/>
+          </svg>
+          <div>
+            <div style="font-weight:700;font-size:14px" id="zenMsg">Calm &amp; Balanced</div>
+            <div style="font-size:11.5px;color:var(--muted)" id="zenSub">Your Bonsai is thriving today.</div>
+          </div>
+        </div>
+        <div class="stepper">
+          <button id="decBtn" aria-label="Decrease limit">−</button>
+          <strong class="tabular" id="capVal">10</strong>
+          <button id="incBtn" aria-label="Increase limit">+</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" id="sweepBtn" style="flex:1">Zen Sweep Idle</button>
+        <button class="btn" id="burstBtn" style="flex:1">+30m Burst</button>
+      </div>
+      <div class="segmented" id="modeGroup">
+        <button class="seg-btn" data-m="auto_stash">Auto-Stash Oldest</button>
+        <button class="seg-btn" data-m="nudge">Soft Nudge Only</button>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span>Exclude pinned tabs from cap</span>
+        <label class="switch"><input type="checkbox" id="excludePinnedToggle"><span class="slider"></span></label>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span>Zen Sweep idle threshold (min)</span>
+        <input type="number" class="input input-num tabular" id="idleMinInput" min="5" max="240" step="5" aria-label="Idle threshold minutes">
+      </div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Parking Lot</span>
+        <div class="row" style="gap:4px">
+          <span class="pill muted tabular" id="lotCount">0</span>
+          <button class="btn btn-xs" id="restoreAllBtn">Restore All</button>
+          <button class="btn btn-ghost btn-xs" id="exportLotBtn">Export</button>
+          <button class="btn btn-ghost btn-xs" id="clearLotBtn">Clear</button>
+        </div>
+      </div>
+      <div class="confirm-bar hidden" id="clearLotConfirm">
+        <span>Clear all stashed tabs?</span>
+        <div class="row" style="gap:4px">
+          <button class="btn btn-danger btn-xs" id="confirmClearLotBtn">Confirm</button>
+          <button class="btn btn-xs" id="cancelClearLotBtn">Cancel</button>
+        </div>
+      </div>
+      <div class="confirm-bar hidden" id="undoLotBanner">
+        <span>Parking Lot cleared.</span>
+        <button class="btn btn-xs" id="undoLotBtn">Undo</button>
+      </div>
+      <input class="input" id="lotSearch" placeholder="Search stashed tabs..." style="padding:6px 10px;font-size:12px">
+      <div class="list" id="lotList"></div>
+    </section>
+
+    <footer class="footer">
+      <button class="btn btn-ghost btn-xs" id="resetCfgBtn">Reset Defaults</button>
+      <div class="row" style="gap:4px">
+        <span>100% Local</span>
+        <button class="btn btn-ghost btn-xs" id="themeBtn">Theme</button>
+      </div>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
