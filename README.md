@@ -6,6 +6,16 @@
 
 ![CapFlow Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Living Bonsai & Tab Cap | 2. Research Burst Mode |
+| :---: | :---: |
+| ![1. Living Bonsai & Tab Cap](docs/01-overview.png)<br>_Visual Bonsai gauge tracks open tabs against your daily comfort cap._ | ![2. Research Burst Mode](docs/02-action.png)<br>_Temporarily suspends cap enforcement during intense research bursts._ |
+
+| 3. Parking Lot Auto-Stash | 4. Clean Sweep & Reset |
+| :---: | :---: |
+| ![3. Parking Lot Auto-Stash](docs/03-controls.png)<br>_Excess older tabs safely stashed in the searchable Parking Lot._ | ![4. Clean Sweep & Reset](docs/04-result.png)<br>_Restore stashed tabs individually or clear the parking lot cleanly._ |
+
 ## Overview
 Gentle daily tab cap with safe Parking Lot stashing, living Bonsai visual, and Research Burst pass. Built using `Toolbar Action Popup, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -55,6 +65,10 @@ background.js
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
